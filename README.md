@@ -44,6 +44,7 @@ Open the **Setup** tab:
 - **Free now** shows current giveaways. After claiming one yourself, press **Got it** to add it to your library. **Hide** only removes it from the list. It doesn't claim it.
 - **Library** can be searched and filtered by store, platform and number of players.
 - **Activity** shows what Yoink found, claimed or had trouble with.
+- **Updates** shows what changed in each version. When a new one is out, you get a notification and a **New** label there.
 - Closing the window keeps Yoink running in the tray, next to the clock. Right-click the icon to quit.
 - An Edge window may appear for a moment while Yoink claims a game or refreshes your library. Leave it alone and it closes itself.
 
@@ -61,7 +62,7 @@ Open the **Setup** tab:
 
 Yoink has no server and no account of its own. Everything stays on your PC in `%APPDATA%\Yoink`, including the logged-in Edge profile, so **never share that folder**. You type passwords into the store's own page, and Yoink doesn't read or save them.
 
-It contacts the stores, [GamerPower](https://www.gamerpower.com) for giveaways, [PCGamingWiki](https://www.pcgamingwiki.com) and Steam for player info (they receive the titles being looked up), and Discord if you add a webhook.
+It contacts the stores, [GamerPower](https://www.gamerpower.com) for giveaways, [PCGamingWiki](https://www.pcgamingwiki.com) and Steam for player info (they receive the titles being looked up), GitHub to check for updates, and Discord if you add a webhook.
 
 ## Problems
 
@@ -73,7 +74,7 @@ It contacts the stores, [GamerPower](https://www.gamerpower.com) for giveaways, 
 | No notifications | Press **Send a test** in Setup, then check Windows Settings > System > Notifications and Do not disturb |
 | A claim failed | Look in **Activity** for the reason. Stores change their pages, so please open an issue with that text |
 
-**Update:** run the newer installer over the old one. Your data stays.
+**Update:** open the **Updates** tab, download the new version and run it over the old one. Your data stays. Yoink never installs updates by itself.
 **Uninstall:** turn off **Start with Windows**, then uninstall it from Windows Settings > Apps. Delete `%APPDATA%\Yoink` to remove your data as well.
 
 ## For developers
@@ -101,9 +102,18 @@ npm start
 | `src/sources.js` | Reads the giveaway feeds |
 | `src/stores.js` | Login check, library and claiming for each store |
 | `src/info.js` | Platform and player info |
+| `src/updates.js` | Checks GitHub for new versions |
 | `src/api.js`, `public/` | What the window can ask for, and the window itself |
 
 When run from the project, data is kept in `data/`, which git ignores.
+
+### Releasing an update
+
+1. Raise `version` in `package.json`, commit and push.
+2. Run `npm run installer`.
+3. Run `gh release create v1.2.3 release/Yoink-Setup-1.2.3.exe --title "Yoink 1.2.3" --notes "- What changed"`, using the new version number.
+
+Everyone's app notices within about 6 hours. The release notes are what they see in the **Updates** tab.
 
 ## Credits
 

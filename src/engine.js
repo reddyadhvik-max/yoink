@@ -3,6 +3,7 @@ import { findOffers } from './sources.js';
 import { withBrowser } from './browser.js';
 import { STORES, epicLibrary, NeedsYou, NotLoggedIn } from './stores.js';
 import { lookUp } from './info.js';
+import { checkUpdates } from './updates.js';
 import { notify } from './notify.js';
 
 const HOUR = 3600_000;
@@ -135,4 +136,5 @@ export async function tick(retryNow = false) {
     if (connected.length && Date.now() - get('lastSync', 0) > 24 * HOUR) await syncLibraries(connected);
   } catch (e) { log('failed', null, null, e.message.split('\n')[0]); } finally { state.busy = false; state.doing = null; }
   learn();
+  checkUpdates().catch(e => console.error(e.message)); // offline is fine, it tries again next round
 }

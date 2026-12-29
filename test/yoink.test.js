@@ -127,3 +127,14 @@ test('a closed window stops the round without using up attempts', async () => {
   assert.equal(calls, 1);
   assert.ok(db.prepare('SELECT attempts, status FROM offers').all().every(r => r.attempts === 0 && r.status === 'new'));
 });
+
+test('updates: version order, and only real releases of this repo', async () => {
+  const { isNewer, parseReleases } = await import('../src/updates.js');
+  assert.ok(isNewer('1.10.0', '1.9.9'));
+  assert.ok(!isNewer('1.1.0', '1.1.0'));
+  assert.ok(!isNewer('1.0.9', '1.1.0'));
+  const r = (tag_name, x = {}) => ({ tag_name, html_url: 'https://github.com/reddyadhvik-max/yoink/releases/tag/' + tag_name, body: '**Hi** [x](https://y)', ...x });
+  const got = parseReleases([r('v1.0.0'), r('v1.2.0'), r('v2.0.0', { draft: true }), r('v3.0.0', { prerelease: true }), r('beta'), r('v9.0.0', { html_url: 'https://evil.io/' })]);
+  assert.deepEqual(got.map(g => g.version), ['1.2.0', '1.0.0']);
+  assert.equal(got[0].notes, 'Hi x');
+});

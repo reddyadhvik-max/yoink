@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);let d,tab='Free now',q='',store='',plat='',mode='';
-const TABS=['Free now','Library','Activity','Setup'];
+const TABS=['Free now','Library','Activity','Updates','Setup'];
 // All text goes in through textContent, never as HTML, since titles come from the internet.
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null&&x!==false));return e};
 const link=(t,u)=>/^https:\/\//.test(u||'')?el('a',{href:u,target:'_blank',rel:'noreferrer',textContent:t}):el('span',{textContent:t});
@@ -39,8 +39,13 @@ const views={
    out.replaceChildren(list(f.slice(0,1000).map(g=>el('li',{},el('div',{},el('b',{textContent:g.title}),el('small',{textContent:g.store+(g.acquired?', since '+new Date(g.acquired).toLocaleDateString():'')+(on[g.norm].size>1?', also on '+[...on[g.norm]].filter(s=>s!==g.store).join(' and '):'')}),el('small',{textContent:players(g)})),where(g),!!g.yoinked&&el('span',{className:'mark',textContent:'Yoinked'}))),d.library.length?'No games match.':'Log in to a store under Setup to fill your library.'));
    if(f.length>1000)out.append(el('p',{className:'dim',textContent:'Showing the first 1000. Search to narrow it down.'}))};fill();
   return [el('div',{className:'bar'},search,pick,p2,m2,count),out]},
- Activity(){const W={claimed:'Yoinked',owned:'Already owned',found:'Found',failed:'Problem',synced:'Library updated',login:'Login',waiting:'Needs you'};
+ Activity(){const W={claimed:'Yoinked',owned:'Already owned',found:'Found',failed:'Problem',synced:'Library updated',login:'Login',waiting:'Needs you',update:'Update'};
   return [el('h2',{textContent:'Activity'}),list(d.events.map(e=>el('li',{},el('div',{},el('b',{className:e.kind==='failed'?'bad':'',textContent:(W[e.kind]||e.kind)+(e.title?': '+e.title:'')}),el('small',{textContent:[e.store,e.text].filter(Boolean).join(', ')})),el('span',{className:'dim',textContent:when(e.at)}))),'Nothing yet.')]},
+ Updates(){const u=d.updates;return [el('h2',{textContent:u.latest?'Yoink '+u.latest.version+' is out':'Updates'}),
+   el('p',{className:'dim',textContent:u.latest?'You have '+u.version+'. Download the new installer and run it over the old one. Your logins and library stay.':'You have Yoink '+u.version+(u.checked?', the newest version. Last checked '+when(u.checked)+'.':'.')}),
+   el('div',{className:'bar'},u.latest&&el('button',{className:'go',textContent:'Download '+u.latest.version,onclick:()=>open(u.latest.url,'_blank')}),el('button',{textContent:'Check for updates',onclick:()=>act('updates',{},'Checked just now.')})),
+   el('h2',{textContent:"What's new"}),
+   list(u.releases.map(r=>el('li',{},el('div',{},el('b',{},link('Yoink '+r.version,r.url)),el('small',{textContent:new Date(r.date).toLocaleDateString([],{dateStyle:'medium'})}),el('p',{className:'notes',textContent:r.notes})),r.version===u.version&&el('span',{className:'tag',textContent:'Your version'}))),'No update history yet. Press "Check for updates".')]},
  Setup(){const hook=el('input',{type:'password',autocomplete:'off',ariaLabel:'Discord webhook URL',placeholder:d.settings.hasWebhook?'Webhook saved. Paste a new one to replace it':'https://discord.com/api/webhooks/…'});
   const row=(t,s,...b)=>el('li',{},el('div',{},el('b',{textContent:t}),el('small',{textContent:s})),...b);
   const off=Object.keys(d.accounts).filter(s=>!d.accounts[s]);
@@ -53,7 +58,7 @@ const views={
     row('Claim automatically','When off, Yoink only tells you about free games.',el('button',{textContent:d.settings.autoClaim?'On':'Off',ariaPressed:d.settings.autoClaim,onclick:()=>act('settings',{autoClaim:!d.settings.autoClaim})})),
     row('Start with Windows','Runs quietly in the tray after you sign in.',el('button',{textContent:d.settings.autostart?'On':'Off',ariaPressed:d.settings.autostart,onclick:()=>act('autostart',{on:!d.settings.autostart})}))])]}
 };
-function draw(){if(d.state.doing)say(d.state.doing);else if(/Edge window/.test($('#msg').textContent)&&!d.state.signingIn)say('');$('#nav').replaceChildren(...TABS.map(t=>{const b=el('button',{textContent:t,onclick(){tab=t;say('');draw()}});if(t===tab)b.setAttribute('aria-current','page');return b}));
+function draw(){if(d.state.doing)say(d.state.doing);else if(/Edge window/.test($('#msg').textContent)&&!d.state.signingIn)say('');$('#nav').replaceChildren(...TABS.map(t=>{const b=el('button',{textContent:t,onclick(){tab=t;say('');draw()}});if(t==='Updates'&&d.updates.latest)b.append(el('span',{className:'mark new',textContent:'New'}));if(t===tab)b.setAttribute('aria-current','page');return b}));
  $('#check').disabled=d.state.busy;$('#check').textContent=d.state.busy?'Checking…':'Check now';$('#view').replaceChildren(...views[tab]().filter(Boolean))}
 $('#check').onclick=()=>act('check',{},'Checking every store.');
 async function load(){try{const r=await yoink.call('overview');if(r.error)throw Error(r.error);d=r.data;if(document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT')draw()}catch(e){say(e.message,1)}}

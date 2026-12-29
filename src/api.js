@@ -3,6 +3,7 @@ import { db, set, settings, log, now, norm, addToLibrary } from './db.js';
 import { state, tick, accounts, syncLibraries } from './engine.js';
 import { openWindow, LOGIN } from './browser.js';
 import { STORES } from './stores.js';
+import { updates, checkUpdates } from './updates.js';
 import { notify, validWebhook } from './notify.js';
 
 /** The desktop shell fills this in; it knows how to start with Windows. */
@@ -21,10 +22,12 @@ export const overview = () => {
     // The webhook is a secret, so the page only learns whether there is one.
     settings: { ...s, hasWebhook: !!webhook, autostart: autostart.get() },
     state: { ...state, signingIn },
+    updates: updates(),
   };
 };
 
 export const actions = {
+  updates: () => checkUpdates(true),
   check: () => { tick(true); },
   login: ({ stores }) => {
     const pick = (stores ?? []).filter(s => Object.hasOwn(LOGIN, s));
