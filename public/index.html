@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src https:">
+<title>Yoink</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f1,#171a18);--card:light-dark(#fff,#212522);--ink:light-dark(#1c211e,#e9ede8);
+--dim:light-dark(#5c665f,#9ba69e);--line:light-dark(#dce0d8,#333a35);--hot:#f2b705;--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main,header{max-width:1040px;margin:auto;padding:0 20px}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:24px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:0}h1 i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--hot);margin-left:3px}
+h2{font-size:18px;margin:32px 0 12px}nav{display:flex;gap:4px;flex:1}button,input,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}button:hover{border-color:var(--dim)}
+button.go{background:var(--hot);border-color:var(--hot);color:#1c1a10;font-weight:600}button:disabled{opacity:.5;cursor:default}
+nav button{border-color:transparent;background:none;color:var(--dim)}nav button[aria-current=page]{color:var(--ink);background:var(--card);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 12px;align-items:center}.bar input[type=search],.bar input[type=password]{flex:1 1 260px}
+.dim{color:var(--dim)}.bad{color:var(--bad)}ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+li{display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line)}li:first-child{border:0}li>div{flex:1;min-width:0}li b{font-weight:600;overflow-wrap:anywhere}
+li img{width:92px;height:43px;object-fit:cover;border-radius:5px;background:var(--line);flex:none}small{display:block;color:var(--dim);font-size:13px}
+a{color:inherit;text-decoration-color:var(--hot);text-underline-offset:3px}.mark{background:var(--hot);color:#1c1a10;border-radius:4px;padding:0 6px;font-size:12px;font-weight:600}
+.tag{border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:12px;color:var(--dim);white-space:nowrap}.tag.ph{border-color:var(--hot);color:var(--ink)}
+.empty{padding:36px 16px;text-align:center;color:var(--dim)}#msg{min-height:22px;margin-top:10px}main{padding-bottom:60px}
+@media(max-width:560px){li{flex-wrap:wrap}li img{display:none}li>div{flex-basis:100%}}
+</style></head><body>
+<header><h1>Yoink<i></i></h1><nav id="nav"></nav><button class="go" id="check">Check now</button></header>
+<main><div id="msg" role="status" class="dim"></div><div id="view"></div></main>
+<script src="app.js"></script></body></html>

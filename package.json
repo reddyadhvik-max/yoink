@@ -1,0 +1,47 @@
+{
+  "name": "yoink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claims free-to-keep games and keeps one library across every store.",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "check": "node src/check.js",
+    "test": "node --test",
+    "build": "electron-packager . Yoink --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/yoink.ico --prune=true --no-asar --ignore=\"^/(data|dist|release|test|docs|\\.git)(/|$)\"",
+    "installer": "electron-packager . Yoink --platform=win32 --arch=x64 --out=release --overwrite --icon=assets/yoink.ico --prune=true --no-asar --ignore=\"^/(data|dist|release|test|docs|\\.git)(/|$)\" && electron-builder --win nsis --prepackaged release/Yoink-win32-x64 --publish never"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "main": "src/main.js",
+  "productName": "Yoink",
+  "author": "reddyadhvik-max",
+  "repository": "github:reddyadhvik-max/yoink",
+  "build": {
+    "appId": "local.yoink",
+    "productName": "Yoink",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "assets/yoink.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Yoink",
+      "artifactName": "Yoink-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
